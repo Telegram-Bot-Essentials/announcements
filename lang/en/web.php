@@ -14,6 +14,8 @@ return [
     'text_help' => 'Telegram HTML: <b>, <i>, <a href="...">, <code>. To copy or forward a message, start from the bot.',
     'placeholders_help' => 'Filled in for each user: :list',
     'unknown_placeholders' => 'Unknown placeholders: :keys',
+    'add_from_alert' => 'Add from an automatic message',
+    'alert_field' => 'Automatic message',
     'source' => 'Kind',
     'source_manual' => 'Written by an admin',
     'source_automatic' => 'Automatic alerts',

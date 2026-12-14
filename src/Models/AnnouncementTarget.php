@@ -25,6 +25,26 @@ class AnnouncementTarget extends Model
         'status' => 'string',
     ];
 
+    protected static function booted(): void
+    {
+        // An alert sent by hand counts like one the sweep sent, so the sweep
+        // does not send it again. Recorded on delivery, never earlier: a
+        // recipient waiting in an unsent draft must not hold the alert back.
+        static::saving(function (self $target): void {
+            if ($target->status !== 'sent' || ! $target->isDirty('status') || $target->getAttribute('alert_key') !== null) {
+                return;
+            }
+
+            $announcement = $target->announcement;
+            if (! $announcement instanceof Announcement || $announcement->alert_key === null) {
+                return;
+            }
+
+            // The repeat period and the daily cap run from now, not from when the draft was made.
+            $target->forceFill(['alert_key' => $announcement->alert_key, 'created_at' => now()]);
+        });
+    }
+
     public static function newFactory(): AnnouncementTargetFactory
     {
         return AnnouncementTargetFactory::new();

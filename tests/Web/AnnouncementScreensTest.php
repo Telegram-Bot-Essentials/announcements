@@ -181,7 +181,7 @@ it('sends each recipient the text filled in for them', function () {
         ->and($announcement->targets()->where('status', 'sent')->count())->toBe(2);
 });
 
-it('lists announcements an admin wrote, and automatic ones only when asked', function () {
+it('lists automatic announcements beside written ones, and can filter them apart', function () {
     $written = textAnnouncement($this->admin, 'By hand');
     $automatic = Announcement::query()->create([
         'bot_id' => $this->bot->id, 'method' => 'html', 'message_text' => 'Auto', 'label' => 'On its own', 'alert_key' => 'test.alert',
@@ -190,7 +190,7 @@ it('lists announcements an admin wrote, and automatic ones only when asked', fun
 
     Livewire::test(ListAnnouncements::class)
         ->assertCanSeeTableRecords([$written])
-        ->assertCanNotSeeTableRecords([$automatic])
+        ->assertCanSeeTableRecords([$automatic])
         ->filterTable('automatic', true)
         ->assertCanSeeTableRecords([$automatic])
         ->assertCanNotSeeTableRecords([$written]);

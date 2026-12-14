@@ -214,10 +214,10 @@ it('keeps the row of a user already tried when the audience moves on', function 
         ->toBe([$this->vip->id => null, $this->other->id => 'sent']);
 });
 
-it('keeps alerts out of the announcement list and shows them on their own screen', function () {
+it('lists what an alert sent with the other announcements, and counts it on the alerts screen', function () {
     sweep($this);
 
-    expect(AnnouncementsFeature::menu()->text)->toBe(__('tbe-announcements::announcements.main.text.menu_empty'));
+    expect(json_encode(AnnouncementsFeature::menu()->replyMarkup, JSON_UNESCAPED_UNICODE))->toContain('VIP offer');
 
     $screen = AlertsFeature::menu();
     expect($screen->text)->toContain('✅ <b>VIP offer</b>')
@@ -232,4 +232,35 @@ it('previews an alert to the admin as they would get it', function () {
     // The update carries the sender's name as Telegram has it now.
     expect(sentTexts())->toBe(['Hi Test, spend 500 coins today'])
         ->and(Announcement::query()->count())->toBe(0);
+});
+
+it('adds an alert to the announcements list to be sent by hand, switched on or not', function () {
+    settings()->set(announcementAlerts()->settingKey($this->alert, 'status'), false, $this->bot);
+    $draft = app(Broadcasts::class)->createFromAlert($this->other, $this->alert);
+
+    expect($draft->label)->toBe($this->alert->label())
+        ->and($draft->targets()->pluck('bot_user_id')->all())->toBe([$this->vip->id])
+        ->and(Announcement::query()->count())->toBe(1);
+});
+
+it('does not hold the automatic send back while a draft waits, and does not repeat one sent by hand', function () {
+    app(Broadcasts::class)->createFromAlert($this->other, $this->alert);
+
+    expect(sweep($this))->toBe(1);
+
+    AnnouncementTarget::query()->delete();
+    $draft = app(Broadcasts::class)->createFromAlert($this->other, $this->alert);
+    Carbon::setTestNow(now()->addHours(2));
+    $draft->targets()->first()->update(['status' => 'sent']);
+
+    expect($draft->targets()->value('alert_key'))->toBe($this->alert->key)
+        ->and(sweep($this))->toBe(0);
+});
+
+it('adds the alert to the list from its button and opens it', function () {
+    $this->grant($this->vip, 'announcements.manage');
+
+    $this->postWebhookUpdate($this->bot, $this->makeCallbackQueryUpdate(encodeCallback('ANNOUNCEMENTS', 'alertDraft', [0]), peerId: 7001))->assertOk();
+
+    expect(Announcement::query()->sole()->alert_key)->toBe($this->alert->key);
 });

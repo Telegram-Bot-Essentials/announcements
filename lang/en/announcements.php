@@ -69,6 +69,7 @@ return [
         'answers' => [
             'menuLoaded' => '📋 Announcements',
             'creatingAnnouncement' => '⏳ Creating the announcement…',
+            'alertAdded' => 'Added to your announcements.',
             'previewSent' => '👁 Preview message sent.',
             'methodChanged' => '🔄 Method changed to :method.',
             'created' => '✅ Announcement created.',

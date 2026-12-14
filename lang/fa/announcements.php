@@ -69,6 +69,7 @@ return [
         'answers' => [
             'menuLoaded' => '📋 اعلان‌ها',
             'creatingAnnouncement' => '⏳ در حال ساخت اعلان…',
+            'alertAdded' => 'به لیست اعلان‌ها اضافه شد.',
             'previewSent' => '👁 پیام پیش‌نمایش ارسال شد.',
             'methodChanged' => '🔄 روش به :method تغییر کرد.',
             'created' => '✅ اعلان ساخته شد.',

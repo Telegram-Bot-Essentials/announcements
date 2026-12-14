@@ -6,6 +6,15 @@ stabilizes at 1.0 a `0.0.x` bump may carry breaking changes.
 
 ## [Unreleased]
 
+### Added
+
+- Add an alert to the announcements list, from the bot or the web panel, and send it yourself.
+
+### Changed
+
+- Automatic sends are listed with the other announcements instead of being hidden.
+- A recipient an alert reaches by hand is not sent it again by the sweep.
+
 ## [0.0.26] - 2026-11-15
 
 ### Added

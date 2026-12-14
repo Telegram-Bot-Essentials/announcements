@@ -200,6 +200,21 @@ class AnnouncementsQuery extends CallbackQuery
         $this->answer(__('tbe-announcements::announcements.main.answers.previewSent'));
     }
 
+    /** Adds an alert to the announcements list, for the admin to send themselves. */
+    public function alertDraft(int $index): void
+    {
+        $alert = array_values(announcementAlerts()->all())[$index] ?? null;
+        if ($alert === null) {
+            return;
+        }
+
+        $announcement = app(Broadcasts::class)->createFromAlert(wHook()->user(), $alert);
+
+        AnnouncementsFeature::show($announcement)
+            ->answer(__('tbe-announcements::announcements.main.answers.alertAdded'))
+            ->update();
+    }
+
     /** Moves on to the next audience (everyone first), and reloads who gets it. */
     public function nextAudience(Announcement $announcement): void
     {

@@ -14,6 +14,8 @@ return [
     'text_help' => 'HTML تلگرام: <b>، <i>، <a href="...">، <code>. برای کپی یا فوروارد یک پیام، از ربات شروع کنید.',
     'placeholders_help' => 'برای هر کاربر جایگذاری می‌شود: :list',
     'unknown_placeholders' => 'جای‌نگهدار ناشناخته: :keys',
+    'add_from_alert' => 'افزودن از پیام خودکار',
+    'alert_field' => 'پیام خودکار',
     'source' => 'نوع',
     'source_manual' => 'نوشتهٔ ادمین',
     'source_automatic' => 'پیام‌های خودکار',

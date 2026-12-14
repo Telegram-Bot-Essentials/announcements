@@ -18,8 +18,7 @@ class AnnouncementsFeature
      */
     public static function menu(int $page = 1, int $currentPage = 0): TelegramResponse
     {
-        // Automatic alerts make an announcement each time they go out: they have their own screen.
-        $announcements = Announcement::query()->whereNull('alert_key')->orderByDesc('id')->paginate(perPage: 10, page: $page);
+        $announcements = Announcement::query()->orderByDesc('id')->paginate(perPage: 10, page: $page);
 
         TelegramPaginator::validatePageNumber($page, $currentPage, $announcements);
 

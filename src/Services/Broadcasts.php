@@ -3,6 +3,7 @@
 namespace TelegramBotEssentials\Announcements\Services;
 
 use LogicException;
+use TelegramBotEssentials\Announcements\DTOs\Alert;
 use TelegramBotEssentials\Announcements\Jobs\DeleteAnnouncementJob;
 use TelegramBotEssentials\Announcements\Jobs\SendAnnouncementJob;
 use TelegramBotEssentials\Announcements\Models\Announcement;
@@ -28,6 +29,27 @@ class Broadcasts
             'message_text' => $html,
             'label' => $label,
         ]);
+    }
+
+    /**
+     * An alert as an announcement the admin sends when they choose: its
+     * current wording and buttons, aimed at its audience. The alert does not
+     * have to be switched on.
+     */
+    public function createFromAlert(BotUser $author, Alert $alert): Announcement
+    {
+        $announcement = Announcement::query()->create([
+            'bot_id' => $author->getAttribute('bot_id'),
+            'bot_user_id' => $author->getKey(),
+            'method' => 'html',
+            'message_text' => announcementAlerts()->text($alert),
+            'label' => $alert->label(),
+            'alert_key' => $alert->key,
+        ]);
+
+        $this->aim($announcement->refresh(), $alert->audience, false);
+
+        return $announcement;
     }
 
     /**

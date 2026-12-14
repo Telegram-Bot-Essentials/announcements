@@ -66,16 +66,16 @@ class AnnouncementResource extends PanelResource
                 PanelDates::since(TextColumn::make('created_at'))->label((string) __('tbe-announcements::web.created'))->sortable(),
             ])
             ->filters([
-                // Automatic alerts make an announcement each time they go out: hidden until asked for.
+                // Automatic alerts make an announcement each time they go out: filter to tell them apart.
                 TernaryFilter::make('automatic')
                     ->label((string) __('tbe-announcements::web.source'))
-                    ->placeholder((string) __('tbe-announcements::web.source_manual'))
+                    ->placeholder((string) __('tbe-announcements::web.source_all'))
                     ->trueLabel((string) __('tbe-announcements::web.source_automatic'))
-                    ->falseLabel((string) __('tbe-announcements::web.source_all'))
+                    ->falseLabel((string) __('tbe-announcements::web.source_manual'))
                     ->queries(
                         true: fn (Builder $query): Builder => $query->whereNotNull('alert_key'),
-                        false: fn (Builder $query): Builder => $query,
-                        blank: fn (Builder $query): Builder => $query->whereNull('alert_key'),
+                        false: fn (Builder $query): Builder => $query->whereNull('alert_key'),
+                        blank: fn (Builder $query): Builder => $query,
                     ),
             ])
             ->defaultSort('created_at', 'desc')

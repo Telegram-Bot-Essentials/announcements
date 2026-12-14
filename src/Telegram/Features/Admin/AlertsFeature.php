@@ -33,6 +33,10 @@ class AlertsFeature
                     'text' => '👁 '.$alert->label(),
                     'callback_data' => encodeCallback(AnnouncementsFeature::$type, 'alertPreview', [$index]),
                 ]),
+                Keyboard::inlineButton([
+                    'text' => __('tbe-announcements::alerts.admin.keys.add'),
+                    'callback_data' => encodeCallback(AnnouncementsFeature::$type, 'alertDraft', [$index]),
+                ]),
             ]);
         }
 

@@ -36,9 +36,10 @@ return [
     'admin' => [
         'keys' => [
             'open' => '🔔 Automatic alerts',
+            'add' => '➕ Add to list',
         ],
         'text' => [
-            'menu' => "🔔 <b>Automatic alerts</b>\n\nMessages the bot sends on its own. Tap one to get it yourself as a preview.\nTo switch one on or reword it: Settings → Announcements → Automatic alerts.",
+            'menu' => "🔔 <b>Automatic alerts</b>\n\nMessages the bot sends on its own. Tap one to get it yourself as a preview.\nTo switch one on or reword it: Settings → Announcements → Automatic alerts.\nTap ➕ to add one to your announcements and send it yourself.",
             'line' => ":state <b>:label</b>\nSent: :sent · Blocked: :blocked",
             'muted' => '🔕 Users who turned these off: :count',
         ],
