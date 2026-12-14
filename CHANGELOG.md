@@ -6,6 +6,8 @@ stabilizes at 1.0 a `0.0.x` bump may carry breaking changes.
 
 ## [Unreleased]
 
+## [0.0.27] - 2026-12-15
+
 ### Added
 
 - Add an alert to the announcements list, from the bot or the web panel, and send it yourself.
