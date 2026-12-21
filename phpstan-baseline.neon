@@ -325,24 +325,6 @@ parameters:
 			path: src/Telegram/Features/Admin/AnnouncementsFeature.php
 
 		-
-			message: '#^Cannot access property \$from on Telegram\\Bot\\Objects\\Message\|null\.$#'
-			identifier: property.nonObject
-			count: 2
-			path: src/Telegram/StateAnswers/Admin/AnnouncementsAnswer.php
-
-		-
-			message: '#^Cannot access property \$id on Telegram\\Bot\\Objects\\User\|null\.$#'
-			identifier: property.nonObject
-			count: 2
-			path: src/Telegram/StateAnswers/Admin/AnnouncementsAnswer.php
-
-		-
-			message: '#^Cannot access property \$messageId on Telegram\\Bot\\Objects\\Message\|null\.$#'
-			identifier: property.nonObject
-			count: 2
-			path: src/Telegram/StateAnswers/Admin/AnnouncementsAnswer.php
-
-		-
 			message: '#^Cannot access property \$peer_id on Illuminate\\Database\\Eloquent\\Model\|null\.$#'
 			identifier: property.nonObject
 			count: 1
@@ -351,7 +333,7 @@ parameters:
 		-
 			message: '#^Cannot access property \$text on Telegram\\Bot\\Objects\\Message\|null\.$#'
 			identifier: property.nonObject
-			count: 6
+			count: 3
 			path: src/Telegram/StateAnswers/Admin/AnnouncementsAnswer.php
 
 		-
@@ -360,14 +342,3 @@ parameters:
 			count: 2
 			path: src/Telegram/StateAnswers/Admin/AnnouncementsAnswer.php
 
-		-
-			message: '#^Parameter \#1 \$value of static method Illuminate\\Support\\Str\:\:limit\(\) expects string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Telegram/StateAnswers/Admin/AnnouncementsAnswer.php
-
-		-
-			message: '#^Property TelegramBotEssentials\\Announcements\\Telegram\\StateAnswers\\Admin\\AnnouncementsAnswer\:\:\$allowedFields type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Telegram/StateAnswers/Admin/AnnouncementsAnswer.php
