@@ -27,7 +27,7 @@ return [
                 ."\r\n⚠️ <b>Failed:</b> <code>:failed</code>"
                 ."\r\n"
                 ."\r\nUse the buttons below to manage this announcement 👇",
-            'sendMessagePrompt' => '💬 Send the announcement message:',
+            'sendMessagePrompt' => '💬 Send or forward the announcement message (text, photo, video or file):',
             'placeholders' => "🧩 These are filled in for each user (text announcements only):\n:list",
             'placeholdersIgnored' => '⚠️ Placeholders are only filled in with the text method; this one sends them as written.',
             'enterField' => '✏️ Send the new :field:',
@@ -123,6 +123,7 @@ return [
             'notSentYet' => 'Not sent yet',
             'everyone' => 'Everyone',
             'noMessage' => 'No message set',
+            'media' => '🖼 Media',
         ],
         'lock-keys' => [
             'creatingAnnouncement' => 'Creating announcement',
