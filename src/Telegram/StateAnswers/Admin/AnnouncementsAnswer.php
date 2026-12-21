@@ -19,20 +19,45 @@ class AnnouncementsAnswer extends StateAnswer
 
     protected ?string $ability = 'announcements.manage';
 
+    /** @var array<string> */
     protected array $allowedFields = [
         AllowableFields::TEXT->value,
     ];
 
+    /** The media a message can carry, as Telegram names the fields. */
+    private const array MEDIA_FIELDS = [
+        'photo',
+        'video',
+        'animation',
+        'document',
+        'audio',
+        'voice',
+        'video_note',
+        'sticker',
+    ];
+
+    /**
+     * The announcement itself may be any post; labels and page numbers are text.
+     *
+     * @return array<string>
+     */
+    public function getAllowedFields(): array
+    {
+        return in_array($this->method, ['createAnnouncement', 'setMessage'], true)
+            ? [...$this->allowedFields, ...self::MEDIA_FIELDS]
+            : $this->allowedFields;
+    }
+
     public function createAnnouncement(int $lastPage): void
     {
-        AnnouncementsFeature::assertPlaceholdersKnown(wHook()->update()->message?->text);
+        $message = $this->messageAttributes();
 
         $announcement = Announcement::create([
+            ...$message,
             'bot_user_id' => wHook()->user()->id,
-            'from_chat_id' => wHook()->update()->message->from->id,
-            'message_id' => wHook()->update()->message->messageId,
-            'message_text' => wHook()->update()->message->text,
-            'label' => Str::limit(wHook()->update()->message->text, 8),
+            'label' => $message['message_text'] === null
+                ? __('tbe-announcements::announcements.main.values.media')
+                : Str::limit($message['message_text'], 8),
         ])->refresh();
 
         wHook()->conversation()->changeState();
@@ -68,11 +93,13 @@ class AnnouncementsAnswer extends StateAnswer
 
     public function setMessage(Announcement $announcement, int $lastPage = 1): void
     {
-        AnnouncementsFeature::assertPlaceholdersKnown(wHook()->update()->message?->text);
+        $announcement->fill($this->messageAttributes());
 
-        $announcement->message_id = wHook()->update()->message->messageId;
-        $announcement->from_chat_id = wHook()->update()->message->from->id;
-        $announcement->message_text = wHook()->update()->message->text;
+        // The text method would send the caption without its media.
+        if ($announcement->has_media && $announcement->method === 'html') {
+            $announcement->method = 'copy';
+        }
+
         $announcement->save();
 
         wHook()->conversation()->changeState();
@@ -86,6 +113,34 @@ class AnnouncementsAnswer extends StateAnswer
         $this->requireMessageMeta()->updateAndContinueAction(
             AnnouncementsFeature::show($announcement, $lastPage)
         );
+    }
+
+    /**
+     * What an announcement keeps of the message the admin just sent. The
+     * caption of a media post is its text, and is not checked for
+     * placeholders: media is copied or forwarded, which never fills them in.
+     *
+     * @return array{from_chat_id: int, message_id: int, message_text: ?string, has_media: bool}
+     */
+    private function messageAttributes(): array
+    {
+        $message = wHook()->update()->message;
+        if ($message === null || $message->from === null) {
+            throw new LogicException('An announcement needs a message from an admin.');
+        }
+
+        $hasMedia = ! $message->has('text');
+
+        if (! $hasMedia) {
+            AnnouncementsFeature::assertPlaceholdersKnown($message->text);
+        }
+
+        return [
+            'from_chat_id' => $message->from->id,
+            'message_id' => $message->messageId,
+            'message_text' => $hasMedia ? $message->caption : $message->text,
+            'has_media' => $hasMedia,
+        ];
     }
 
     /**
