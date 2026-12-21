@@ -119,7 +119,8 @@ class AnnouncementsQuery extends CallbackQuery
 
     public function changeMethod(Announcement $announcement, string $method, int $lastPage = 1): void
     {
-        $methods = ['html', 'copy', 'forward'];
+        // The text method would send a media post's caption without its media.
+        $methods = $announcement->has_media ? ['copy', 'forward'] : ['html', 'copy', 'forward'];
         $announcement->method = nextInArray($methods, $method);
         $announcement->save();
 
