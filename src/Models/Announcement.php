@@ -30,6 +30,7 @@ class Announcement extends Model
     protected $casts = [
         'sent_at' => 'datetime',
         'include_muted' => 'boolean',
+        'has_media' => 'boolean',
     ];
 
     public static function newFactory(): AnnouncementFactory
