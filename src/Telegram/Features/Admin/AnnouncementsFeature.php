@@ -101,7 +101,7 @@ class AnnouncementsFeature
 
         $text = __('tbe-announcements::announcements.main.text.show', [
             'label' => $announcement->label,
-            'message' => htmlspecialchars($announcement->message_text ?: __('tbe-announcements::announcements.main.values.noMessage')),
+            'message' => htmlspecialchars($announcement->message_text ?: __('tbe-announcements::announcements.main.values.'.($announcement->has_media ? 'media' : 'noMessage'))),
             'sentAt' => $announcement->sent_at?->shortRelativeToNowDiffForHumans()
                 ?? __('tbe-announcements::announcements.main.values.notSentYet'),
             'method' => self::methodLabel($announcement->method),
