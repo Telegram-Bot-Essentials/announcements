@@ -6,6 +6,10 @@ stabilizes at 1.0 a `0.0.x` bump may carry breaking changes.
 
 ## [Unreleased]
 
+### Fixed
+
+- Accept a photo, video, file or other media post as the announcement message instead of refusing it as an invalid request. Media is copied or forwarded; the text method is not offered for it.
+
 ## [0.0.27] - 2026-12-15
 
 ### Added

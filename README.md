@@ -32,7 +32,8 @@ users can't starve interactive responses sharing the worker pool.
 ## How it works
 
 - Three delivery methods: `html` (freeform composed text), `copy` (re-send with no
-  "Forwarded from" tag), `forward` (keep the tag).
+  "Forwarded from" tag), `forward` (keep the tag). A media post (photo, video, file…) can
+  only be copied or forwarded, and an album is taken one item at a time.
 - Targets are chunked into `batch_size` groups; one queued `SendAnnouncementJob` per chunk
   imports the `WebhookContext` across the queue boundary.
 - Reachability is re-checked **per target at send time** — a user who unblocked the bot
